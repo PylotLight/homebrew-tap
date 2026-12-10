@@ -13,9 +13,13 @@ brew install --cask <name>          # or: brew install PylotLight/tap/<name>
 
 | Name | Kind | What |
 | --- | --- | --- |
+| `blobfish` | cask | Fast native Azure Blob Storage explorer — [Blobfish](https://github.com/PylotLight/Blobfish) |
+| `inkfish` | cask | Menu-bar quick capture with AI inbox-to-project note flow — [Inkfish](https://github.com/PylotLight/Inkfish) |
 | `noitaforge` | cask | Noita, recompiled natively for Apple Silicon — [NoitaForge](https://github.com/PylotLight/NoitaForge) |
+| `rowfish` | cask | PostgreSQL-first desktop database client with MongoDB support — [Rowfish](https://github.com/PylotLight/Rowfish) |
 | `surffish` | cask | A focused desktop browser with an adjustable sidebar and SOCKS5 proxy support — [Surffish](https://github.com/PylotLight/Surffish) |
 
-Casks ship built by each project's release workflow; the `noitaforge` and `surffish` casks are refreshed
-automatically on every release (see NoitaForge's `tools/update_tap.sh` and Surffish's `scripts/update-tap.ts`). Until a release
+Casks ship built by each project's release workflow; every cask is refreshed
+automatically on every release by that project's tap-update script
+(`tools/update_tap.sh` in NoitaForge, `scripts/update-tap.ts` in the fish apps). Until a release
 exists, a placeholder version/sha makes `brew install` fail by design.
