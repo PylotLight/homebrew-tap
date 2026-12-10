@@ -14,7 +14,8 @@ brew install --cask <name>          # or: brew install PylotLight/tap/<name>
 | Name | Kind | What |
 | --- | --- | --- |
 | `noitaforge` | cask | Noita, recompiled natively for Apple Silicon — [NoitaForge](https://github.com/PylotLight/NoitaForge) |
+| `surffish` | cask | A focused desktop browser with an adjustable sidebar and SOCKS5 proxy support — [Surffish](https://github.com/PylotLight/Surffish) |
 
-Casks ship DMGs built by the project's release workflow; the `noitaforge` cask is refreshed
-automatically on every tagged release (see NoitaForge's `tools/update_tap.sh`). Until a release
-exists, its placeholder version/sha make `brew install` fail by design.
+Casks ship built by each project's release workflow; the `noitaforge` and `surffish` casks are refreshed
+automatically on every release (see NoitaForge's `tools/update_tap.sh` and Surffish's `scripts/update-tap.ts`). Until a release
+exists, a placeholder version/sha makes `brew install` fail by design.
