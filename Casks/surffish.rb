@@ -2,8 +2,8 @@
 cask "surffish" do
   depends_on arch: :arm64
 
-  version "0.2.1-beta.1"
-  sha256 "f7231cc36cdecbb0e8966afc98404ac9a70f8b4677c62502d7fe5e07780d2e95"
+  version "0.2.0"
+  sha256 "4d59bf78a4ecb7beb48d79dcd151def0e3718f029abef777675f900327d45a35"
 
   url "https://github.com/PylotLight/Surffish/releases/download/v#{version}/Surffish-#{version}-mac-arm64.zip"
   name "Surffish"
