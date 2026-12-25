@@ -2,23 +2,23 @@
 cask "surffish" do
   depends_on arch: :arm64
 
-  version "0.2.7"
-  sha256 "1bbbba81adda3cabbffcb5680690e70aeb065107e68c21594ce8d2f137695b52"
+  version "0.3.0-beta.1"
+  sha256 "ac4c05b38cea4a45ed7dd59b7b6df304711800faca4ffab42d05b9687d49fee9"
 
   url "https://github.com/PylotLight/Surffish/releases/download/v#{version}/Surffish-#{version}-mac-arm64.zip"
   name "Surffish"
-  desc "A focused desktop browser with an adjustable sidebar and SOCKS5 proxy support"
+  desc "A compact native macOS browser built on Blood and WebKit with SOCKS5 proxy support"
   homepage "https://github.com/PylotLight/Surffish"
 
-  depends_on macos: :ventura
+  depends_on macos: :sequoia
 
   app "Surffish.app"
 
   caveats <<~EOS
-    Surffish is unsigned and not notarized. If macOS reports the app is "damaged",
-    verify that it came from the official Surffish release and that you trust it,
-    then run:
+    Surffish is signed with a local identity and not notarized. If macOS reports
+    the app is "damaged", verify that it came from the official Surffish release
+    and that you trust it, then run:
       xattr -cr /Applications/Surffish.app
-    Homebrew's --no-quarantine option is no longer available.
+    Requires macOS 15.4 or later on Apple silicon.
   EOS
 end
