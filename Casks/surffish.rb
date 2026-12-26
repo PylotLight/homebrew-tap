@@ -2,8 +2,8 @@
 cask "surffish" do
   depends_on arch: :arm64
 
-  version "0.3.0-beta.8"
-  sha256 "5cce2320d5ce9262e38194d6831baedfc3a1f4a6e287dfa1b8f92610e0ca7a42"
+  version "0.3.0-beta.9"
+  sha256 "0fa47c1a030e5f5c7acc44928bdd3a3a8864c66d2865d6ab38475b7f1d17b15f"
 
   url "https://github.com/PylotLight/Surffish/releases/download/v#{version}/Surffish-#{version}-mac-arm64.zip"
   name "Surffish"
@@ -19,6 +19,6 @@ cask "surffish" do
     the app is "damaged", verify that it came from the official Surffish release
     and that you trust it, then run:
       xattr -cr /Applications/Surffish.app
-    Requires macOS 15.4 or later on Apple silicon.
+    Requires macOS 26 or later on Apple silicon.
   EOS
 end
