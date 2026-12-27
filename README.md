@@ -5,9 +5,16 @@ One tap for everything I ship on macOS — casks for apps, formulas for the CLIs
 ## Use it
 
 ```sh
-brew tap PylotLight/tap
-brew install --cask <name>          # or: brew install PylotLight/tap/<name>
+brew tap PylotLight/tap             # once per machine
+brew install <name>                 # formula or cask, by name
 ```
+
+The tap step and the install step are separate: tap once, then every
+formula and cask installs by its bare name. Homebrew 7 trusts
+non-official taps per user — if the install refuses the tap as
+untrusted, run `brew trust pylotlight/tap` once, then install by name.
+The tap-qualified form (`brew install PylotLight/tap/<name>`) stays
+valid; the by-name path is the documented one.
 
 ## What's in here
 
