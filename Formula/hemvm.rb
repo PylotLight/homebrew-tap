@@ -40,14 +40,21 @@ class Hemvm < Formula
     # SDK is generated per build host (gitignored — the tarball never
     # carries it). Stage it here; thorn-sdk.sh rebuilds only when the
     # vendored sources are newer than its stamp and takes the found
-    # blood through BLOOD. The SDK's build scripts call `brew` for
-    # their prefix lookups (THORN_OPT, openssl/xz/zstd) and the
-    # sandboxed build PATH has none — hand it the prefix's bin.
+    # blood through BLOOD. The SDK's build scripts call `brew` and
+    # `cmake` for their prefix lookups and native build, and the
+    # sandboxed build PATH carries neither — hand it the real bin
+    # directory blood resolves to (the system brew's bin, whether
+    # this install runs from the system prefix or an isolated one).
     had_blood = ENV.key?("BLOOD")
     old_blood = ENV["BLOOD"]
     old_path = ENV["PATH"]
     ENV["BLOOD"] = blood
-    ENV["PATH"] = "#{HOMEBREW_PREFIX}/bin:#{ENV["PATH"]}"
+    blood_dir = begin
+      File.dirname(File.realpath(blood))
+    rescue StandardError
+      "#{HOMEBREW_PREFIX}/bin"
+    end
+    ENV["PATH"] = "#{blood_dir}:#{ENV["PATH"]}"
     system "bash", "scripts/thorn-sdk.sh"
     had_blood ? ENV["BLOOD"] = old_blood : ENV.delete("BLOOD")
     ENV["PATH"] = old_path
