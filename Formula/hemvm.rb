@@ -64,11 +64,11 @@ class Hemvm < Formula
       HemVM runs Hemlin OS guests. This release is pinned to Hemlin OS
       #{OS_PIN_VERSION}; the VM verifies the image MANIFEST (sha256)
       before first boot, so a mismatched pin fails closed.
-      Uninstalling hemvm never deletes guest data: ~/.ferritin-vm,
-      ~/.hemlin-vm, ~/.ferritin-lima-* / ~/.hemlin-lima-* homes and the
-      ferritin / ferritin-native / hemlin-native docker contexts are
-      untouched by brew uninstall. The native launcher lives in
-      libexec; hemvm finds it via HEMVM_VM_LAUNCHER when set.
+      Uninstalling hemvm never deletes guest data: the ~/.hemlin-vm
+      native tree, the ~/.hemlin-lima-* homes and the hemlin /
+      hemlin-native docker contexts are untouched by brew uninstall.
+      The native launcher lives in libexec; hemvm finds it via
+      HEMVM_VM_LAUNCHER when set.
     EOS
   end
 
