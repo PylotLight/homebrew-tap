@@ -38,10 +38,13 @@ class Hemvm < Formula
     # The CLI links the vendored Thorn SDK: workspace.blood consumes
     # thorn/sdk/{src,pkg,psychoscript} as workspace members, and the
     # SDK is generated per build host (gitignored — the tarball never
-    # carries it). Stage it here; thorn-sdk.sh rebuilds only when the
-    # vendored sources are newer than its stamp and takes the found
-    # blood through BLOOD. The SDK's build scripts call `brew` and
-    # `cmake` for their prefix lookups and native build, and the
+    # carries it). scripts/build-cli.sh stages it (thorn-sdk.sh, which
+    # rebuilds only when the vendored sources are newer than its stamp)
+    # and then runs build-app over the whole workspace — the tool that
+    # links the native objects in; plain `blood build` compiles the
+    # same objects but omits them (the gate's first 0.3.0 attempt died
+    # at _thorn_unpack_runtime). The SDK's build scripts call `brew`
+    # and `cmake` for their prefix lookups and native build, and the
     # sandboxed build PATH carries neither — hand it the real bin
     # directory blood resolves to (the system brew's bin, whether
     # this install runs from the system prefix or an isolated one).
@@ -55,20 +58,16 @@ class Hemvm < Formula
       "#{HOMEBREW_PREFIX}/bin"
     end
     ENV["PATH"] = "#{blood_dir}:#{ENV["PATH"]}"
-    system "bash", "scripts/thorn-sdk.sh"
+    # blood refuses its object cache inside the source checkout, and
+    # brew's sandboxed HOME points at it — keep the cache outside.
+    cache = Dir.mktmpdir("hemvm-blood-cache")
+    had = ENV.key?("BLOOD_CACHE_DIR")
+    old = ENV["BLOOD_CACHE_DIR"]
+    ENV["BLOOD_CACHE_DIR"] = cache
+    system "bash", "scripts/build-cli.sh"
+    had ? ENV["BLOOD_CACHE_DIR"] = old : ENV.delete("BLOOD_CACHE_DIR")
     had_blood ? ENV["BLOOD"] = old_blood : ENV.delete("BLOOD")
     ENV["PATH"] = old_path
-    cd "cli" do
-      # blood refuses its object cache inside the source checkout, and
-      # brew's sandboxed HOME points at it — keep the cache outside.
-      cache = Dir.mktmpdir("hemvm-blood-cache")
-      had = ENV.key?("BLOOD_CACHE_DIR")
-      old = ENV["BLOOD_CACHE_DIR"]
-      ENV["BLOOD_CACHE_DIR"] = cache
-      system blood, "build", "--release", "--opt", "z", "--lto", "full",
-             "-o", "../bin/hemvm"
-      had ? ENV["BLOOD_CACHE_DIR"] = old : ENV.delete("BLOOD_CACHE_DIR")
-    end
 
     # Native VZ launcher, built by hemvm itself from vm/hemvm-vm.m.
     system "bin/hemvm", "native", "build"
