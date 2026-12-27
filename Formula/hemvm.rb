@@ -22,7 +22,9 @@ class Hemvm < Formula
   # hemlin's docs/nas-hardware-install.md §7).
   OS_PIN_VERSION = "0.2.0".freeze
 
-  depends_on "clang" => :build
+  # No brew dependency for the compiler: the Xcode CLT provides clang
+  # (a brew "clang" formula does not exist); Blood 0.0.25 is the loud
+  # build prerequisite the install enforces below.
 
   def install
     odie "hemvm builds with Blood 0.0.25: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.25` first" \
