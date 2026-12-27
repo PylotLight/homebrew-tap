@@ -39,10 +39,12 @@ class Hemvm < Formula
       # blood refuses its object cache inside the source checkout, and
       # brew's sandboxed HOME points at it — keep the cache outside.
       cache = Dir.mktmpdir("hemvm-blood-cache")
-      withenv("BLOOD_CACHE_DIR" => cache) do
-        system blood, "build", "--release", "--opt", "z", "--lto", "full",
-               "-o", "../bin/hemvm"
-      end
+      had = ENV.key?("BLOOD_CACHE_DIR")
+      old = ENV["BLOOD_CACHE_DIR"]
+      ENV["BLOOD_CACHE_DIR"] = cache
+      system blood, "build", "--release", "--opt", "z", "--lto", "full",
+             "-o", "../bin/hemvm"
+      had ? ENV["BLOOD_CACHE_DIR"] = old : ENV.delete("BLOOD_CACHE_DIR")
     end
 
     # Native VZ launcher, built by hemvm itself from vm/hemvm-vm.m.
