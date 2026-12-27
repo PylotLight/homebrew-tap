@@ -41,7 +41,11 @@ class Hemvm < Formula
     # carries it). Stage it here; thorn-sdk.sh rebuilds only when the
     # vendored sources are newer than its stamp and takes the found
     # blood through BLOOD.
-    system({ "BLOOD" => blood }, "bash", "scripts/thorn-sdk.sh")
+    had_blood = ENV.key?("BLOOD")
+    old_blood = ENV["BLOOD"]
+    ENV["BLOOD"] = blood
+    system "bash", "scripts/thorn-sdk.sh"
+    had_blood ? ENV["BLOOD"] = old_blood : ENV.delete("BLOOD")
     cd "cli" do
       # blood refuses its object cache inside the source checkout, and
       # brew's sandboxed HOME points at it — keep the cache outside.
