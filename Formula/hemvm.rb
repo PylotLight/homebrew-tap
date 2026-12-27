@@ -27,10 +27,14 @@ class Hemvm < Formula
   # build prerequisite the install enforces below.
 
   def install
+    # brew's build PATH can sandbox the user bin out, so fall back to
+    # the prefix link before giving up with the loud prerequisite.
+    blood = which("blood") ||
+            (File.executable?(pb = "#{HOMEBREW_PREFIX}/bin/blood") ? pb : nil)
     odie "hemvm builds with Blood 0.0.25: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.25` first" \
-      unless which("blood")
+      unless blood
     cd "cli" do
-      system "blood", "build", "--release", "--opt", "z", "--lto", "full",
+      system blood, "build", "--release", "--opt", "z", "--lto", "full",
              "-o", "../bin/hemvm"
     end
 
