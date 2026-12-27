@@ -15,7 +15,7 @@ class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
   url "https://github.com/PylotLight/hemvm/releases/download/v0.3.0/v0.3.0.tar.gz"
-  sha256 "dafd847e1c8ed90b9e19a5d2c6d0ec0b9b88b696c0ba373f0afa790d01be41bc"
+  sha256 "bf8c9cc9e20f8d7ece2faacb9b47a3bf979ad5bf3be4318f61387e72a036f018"
   license "MIT"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
