@@ -15,7 +15,7 @@ class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
   url "https://github.com/PylotLight/hemvm/releases/download/v0.3.0/v0.3.0.tar.gz"
-  sha256 "3284afcc613549a1a6b498991cc42d3285c57752cb3e365c0354c97e4e3fe7ff"
+  sha256 "dafd847e1c8ed90b9e19a5d2c6d0ec0b9b88b696c0ba373f0afa790d01be41bc"
   license "MIT"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
@@ -35,6 +35,13 @@ class Hemvm < Formula
             (File.executable?(pb = "#{HOMEBREW_PREFIX}/bin/blood") ? pb : nil)
     odie "hemvm builds with Blood 0.0.25: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.25` first" \
       unless blood
+    # The CLI links the vendored Thorn SDK: workspace.blood consumes
+    # thorn/sdk/{src,pkg,psychoscript} as workspace members, and the
+    # SDK is generated per build host (gitignored — the tarball never
+    # carries it). Stage it here; thorn-sdk.sh rebuilds only when the
+    # vendored sources are newer than its stamp and takes the found
+    # blood through BLOOD.
+    system({ "BLOOD" => blood }, "bash", "scripts/thorn-sdk.sh")
     cd "cli" do
       # blood refuses its object cache inside the source checkout, and
       # brew's sandboxed HOME points at it — keep the cache outside.
