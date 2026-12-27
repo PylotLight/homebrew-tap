@@ -1,6 +1,6 @@
 # homebrew-tap
 
-One tap for everything I ship on macOS — casks for apps, formulas when there are any.
+One tap for everything I ship on macOS — casks for apps, formulas for the CLIs.
 
 ## Use it
 
@@ -14,6 +14,7 @@ brew install --cask <name>          # or: brew install PylotLight/tap/<name>
 | Name | Kind | What |
 | --- | --- | --- |
 | `blobfish` | cask | Fast native Azure Blob Storage explorer — [Blobfish](https://github.com/PylotLight/Blobfish) |
+| `hemvm` | formula | macOS VM manager running Hemlin OS — [hemvm](https://github.com/PylotLight/hemvm) |
 | `inkfish` | cask | Menu-bar quick capture with AI inbox-to-project note flow — [Inkfish](https://github.com/PylotLight/Inkfish) |
 | `noitaforge` | cask | Noita, recompiled natively for Apple Silicon — [NoitaForge](https://github.com/PylotLight/NoitaForge) |
 | `rowfish` | cask | PostgreSQL-first desktop database client with MongoDB support — [Rowfish](https://github.com/PylotLight/Rowfish) |

@@ -1,0 +1,64 @@
+# HemVM — macOS VM manager running Hemlin OS (CLI: hemvm).
+#
+# The whole hemvm repo tarball is the source unit: cli/ consumes boot/
+# (hemlin.boot) as a path dependency, so a cli-only tarball cannot
+# build. Blood 0.0.25 (the workspace pin) is a build-time
+# requirement; the install fails loudly with instructions when it is
+# absent. The installed-prefix launcher lives in libexec and the CLI
+# finds it via HEMVM_VM_LAUNCHER when set.
+#
+# Plan, wiring decisions and the N4 gate: hemlin's
+# docs/formula-plan.md (umbrella repo).
+class Hemvm < Formula
+  desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
+  homepage "https://github.com/PylotLight/hemvm"
+  url "https://github.com/PylotLight/hemvm/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "d79cda6d4f41409942eda3647540614131273af6b7de91e669971b3174594071"
+  license "MIT"
+
+  # The OS pin: the Hemlin OS release this HemVM release is qualified
+  # against — hemlin-os v0.2.0 (the live-environment artifact: the
+  # three single-device boots, the gate VM and the Mac controls in
+  # hemlin's docs/nas-hardware-install.md §7).
+  OS_PIN_VERSION = "0.2.0".freeze
+
+  depends_on "clang" => :build
+
+  def install
+    odie "hemvm builds with Blood 0.0.25: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.25` first" \
+      unless which("blood")
+    cd "cli" do
+      system "blood", "build", "--release", "--opt", "z", "--lto", "full",
+             "-o", "../bin/hemvm"
+    end
+
+    # Native VZ launcher, built by hemvm itself from vm/hemvm-vm.m.
+    system "bin/hemvm", "native", "build"
+
+    bin.install "bin/hemvm"
+    libexec.install "bin/hemvm-vm"
+
+    # Completions + man page (cli/completions/, cli/man/ in the repo).
+    (share/"zsh/site-functions").install "cli/completions/hemvm.zsh" => "_hemvm"
+    (share/"fish/vendor_completions.d").install "cli/completions/hemvm.fish"
+    man1.install "cli/man/hemvm.1"
+  end
+
+  def caveats
+    <<~EOS
+      HemVM runs Hemlin OS guests. This release is pinned to Hemlin OS
+      #{OS_PIN_VERSION}; the VM verifies the image MANIFEST (sha256)
+      before first boot, so a mismatched pin fails closed.
+      Uninstalling hemvm never deletes guest data: ~/.ferritin-vm,
+      ~/.hemlin-vm, ~/.ferritin-lima-* / ~/.hemlin-lima-* homes and the
+      ferritin / ferritin-native / hemlin-native docker contexts are
+      untouched by brew uninstall. The native launcher lives in
+      libexec; hemvm finds it via HEMVM_VM_LAUNCHER when set.
+    EOS
+  end
+
+  test do
+    assert_match "hemvm #{version}", shell_output("#{bin}/hemvm --version")
+    assert_match "usage: hemvm", shell_output("#{bin}/hemvm --help")
+  end
+end
