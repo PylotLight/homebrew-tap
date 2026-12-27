@@ -45,9 +45,8 @@ class Hemvm < Formula
     # same objects but omits them (the gate's first 0.3.0 attempt died
     # at _thorn_unpack_runtime). The SDK's build scripts call `brew`
     # and `cmake` for their prefix lookups and native build, and the
-    # sandboxed build PATH carries neither — hand it the real bin
-    # directory blood resolves to (the system brew's bin, whether
-    # this install runs from the system prefix or an isolated one).
+    # sandboxed build PATH carries neither — the PATH below hands over
+    # both directories the build needs, wherever this install runs.
     had_blood = ENV.key?("BLOOD")
     old_blood = ENV["BLOOD"]
     old_path = ENV["PATH"]
@@ -57,7 +56,10 @@ class Hemvm < Formula
     rescue StandardError
       "#{HOMEBREW_PREFIX}/bin"
     end
-    ENV["PATH"] = "#{blood_dir}:#{ENV["PATH"]}"
+    # The SDK's native build needs brew and cmake — both live in the
+    # prefix's bin (the sandboxed PATH carries neither), while blood
+    # itself may resolve outside it; hand both directories over.
+    ENV["PATH"] = ["#{blood_dir}", "#{HOMEBREW_PREFIX}/bin", ENV["PATH"]].join(":")
     # blood refuses its object cache inside the source checkout, and
     # brew's sandboxed HOME points at it — keep the cache outside.
     cache = Dir.mktmpdir("hemvm-blood-cache")
