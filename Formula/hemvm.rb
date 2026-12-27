@@ -9,6 +9,8 @@
 #
 # Plan, wiring decisions and the N4 gate: hemlin's
 # docs/formula-plan.md (umbrella repo).
+require "tmpdir"
+
 class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
@@ -34,8 +36,12 @@ class Hemvm < Formula
     odie "hemvm builds with Blood 0.0.25: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.25` first" \
       unless blood
     cd "cli" do
-      system blood, "build", "--release", "--opt", "z", "--lto", "full",
-             "-o", "../bin/hemvm"
+      # blood refuses its object cache inside the source checkout, and
+      # brew's sandboxed HOME points at it — keep the cache outside.
+      cache = Dir.mktmpdir("hemvm-blood-cache")
+      system({ "BLOOD_CACHE_DIR" => cache }, blood, "build",
+             "--release", "--opt", "z", "--lto", "full",
+             "-o", "../bin/hemvm")
     end
 
     # Native VZ launcher, built by hemvm itself from vm/hemvm-vm.m.
