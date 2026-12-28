@@ -21,6 +21,7 @@ valid; the by-name path is the documented one.
 | Name | Kind | What |
 | --- | --- | --- |
 | `blobfish` | cask | Fast native Azure Blob Storage explorer — [Blobfish](https://github.com/PylotLight/Blobfish) |
+| `dropfish` | cask | Blood-native drop-down terminal for macOS — [Dropfish](https://github.com/PylotLight/Dropfish) |
 | `hemvm` | formula | macOS VM manager running Hemlin OS — [hemvm](https://github.com/PylotLight/hemvm) |
 | `inkfish` | cask | Menu-bar quick capture with AI inbox-to-project note flow — [Inkfish](https://github.com/PylotLight/Inkfish) |
 | `noitaforge` | cask | Noita, recompiled natively for Apple Silicon — [NoitaForge](https://github.com/PylotLight/NoitaForge) |
@@ -29,5 +30,6 @@ valid; the by-name path is the documented one.
 
 Casks ship built by each project's release workflow; every cask is refreshed
 automatically on every release by that project's tap-update script
-(`tools/update_tap.sh` in NoitaForge, `scripts/update-tap.ts` in the fish apps). Until a release
+(`tools/update_tap.sh` in NoitaForge, `scripts/update-tap.ts` in the fish apps,
+`scripts/update-tap.sh` in Dropfish). Until a release
 exists, a placeholder version/sha makes `brew install` fail by design.
