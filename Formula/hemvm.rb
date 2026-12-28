@@ -7,8 +7,9 @@
 # absent. The installed-prefix launcher lives in libexec and the CLI
 # finds it via HEMVM_VM_LAUNCHER when set.
 #
-# Plan, wiring decisions and the N4 gate: hemlin's
-# docs/formula-plan.md (umbrella repo).
+# Plan, wiring decisions and the N4 gate: docs/formula-plan.md in
+# PylotLight/hemlin (this tap is the canonical home of the formula;
+# the deleted umbrella's formula/ copy was only a mirror).
 require "tmpdir"
 
 class Hemvm < Formula
@@ -19,7 +20,8 @@ class Hemvm < Formula
   license "MIT"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
-  # against — hemlin-os v0.3.0 (the post-purge live-environment
+  # against — Hemlin OS v0.3.0 (repo PylotLight/hemlin, formerly
+# hemlin-os; the post-purge live-environment
   # artifact: the builder's liveproof 3/3, the five-boot
   # tests/live-media.py replay and the NAS validation table in the
   # umbrella's docs/status.md).
