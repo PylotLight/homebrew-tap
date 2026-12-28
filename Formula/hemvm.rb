@@ -22,7 +22,7 @@ class Hemvm < Formula
   # against — hemlin-os v0.2.0 (the live-environment artifact: the
   # three single-device boots, the gate VM and the Mac controls in
   # hemlin's docs/nas-hardware-install.md §7).
-  OS_PIN_VERSION = "0.2.0".freeze
+  OS_PIN_VERSION = "0.3.0".freeze
 
   # No brew dependency for the compiler: the Xcode CLT provides clang
   # (a brew "clang" formula does not exist); Blood 0.0.25 is the loud
