@@ -14,11 +14,16 @@ cask "dropfish" do
 
   app "Dropfish.app", target: "~/Applications/Dropfish.app"
 
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-cr", File.expand_path("~/Applications/Dropfish.app")]
+  end
+
   caveats <<~EOS
     Dropfish is signed locally (ad-hoc unless a release certificate is
-    configured) and not notarized. If macOS reports the app is "damaged" or
-    refuses to open it, verify that it came from the official Dropfish release
-    and that you trust it, then run:
+    configured) and not notarized. Homebrew clears the quarantine flag on
+    install; if you install the zip manually and macOS reports the app is
+    "damaged" or refuses to open it, verify that it came from the official
+    Dropfish release and that you trust it, then run:
       xattr -cr ~/Applications/Dropfish.app
     Requires macOS 26 or later on Apple silicon.
   EOS
