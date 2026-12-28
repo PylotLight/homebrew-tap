@@ -14,14 +14,15 @@ require "tmpdir"
 class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
-  url "https://github.com/PylotLight/hemvm/releases/download/v0.3.0/v0.3.0.tar.gz"
-  sha256 "bf8c9cc9e20f8d7ece2faacb9b47a3bf979ad5bf3be4318f61387e72a036f018"
+  url "https://github.com/PylotLight/hemvm/releases/download/v0.3.1/v0.3.1.tar.gz"
+  sha256 "15ce83a945cd797841b30d1b87b627a6752a150168a2e468f1117f5fb768683f"
   license "MIT"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
-  # against — hemlin-os v0.2.0 (the live-environment artifact: the
-  # three single-device boots, the gate VM and the Mac controls in
-  # hemlin's docs/nas-hardware-install.md §7).
+  # against — hemlin-os v0.3.0 (the post-purge live-environment
+  # artifact: the builder's liveproof 3/3, the five-boot
+  # tests/live-media.py replay and the NAS validation table in the
+  # umbrella's docs/status.md).
   OS_PIN_VERSION = "0.3.0".freeze
 
   # No brew dependency for the compiler: the Xcode CLT provides clang
