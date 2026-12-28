@@ -14,8 +14,8 @@ require "tmpdir"
 class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
-  url "https://github.com/PylotLight/hemvm/releases/download/v0.3.2/v0.3.2.tar.gz"
-  sha256 "f94953dd8d270a16bfa7b9abee1ed54fe776932403ad70276ad46f9eaf2f0658"
+  url "https://github.com/PylotLight/hemvm/releases/download/v0.3.3/v0.3.3.tar.gz"
+  sha256 "89298a1faab6a80a22cdf81abe0124d34fe192cf2d1acdf15c1a8b73dd954099"
   license "MIT"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
