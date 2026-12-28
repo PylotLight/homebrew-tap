@@ -21,11 +21,12 @@ cask "dropfish" do
   end
 
   caveats <<~EOS
-    Dropfish is signed locally (ad-hoc unless a release certificate is
-    configured) and not notarized. Homebrew clears the quarantine flag on
-    install; if you install the zip manually and macOS reports the app is
-    "damaged" or refuses to open it, verify that it came from the official
-    Dropfish release and that you trust it, then run:
+    Dropfish is signed with the "Fish Apps Release Signing" identity when
+    available (CSC_LINK on hosted runners; ad-hoc only as a last resort) and
+    is not notarized. Homebrew clears the quarantine flag on install; if you
+    install the zip manually and macOS reports the app is "damaged" or refuses
+    to open it, verify that it came from the official Dropfish release and that
+    you trust it, then run:
       xattr -cr ~/Applications/Dropfish.app
     Requires macOS 26 or later on Apple silicon.
   EOS
