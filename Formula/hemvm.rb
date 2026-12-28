@@ -101,6 +101,8 @@ class Hemvm < Formula
 
   test do
     assert_match "hemvm #{version}", shell_output("#{bin}/hemvm --version")
-    assert_match "usage: hemvm", shell_output("#{bin}/hemvm --help")
+    assert_match "cluster up", shell_output("#{bin}/hemvm --help")
+    assert_match "cluster status", shell_output("#{bin}/hemvm --help")
+    assert_match "cluster connect", shell_output("#{bin}/hemvm --help")
   end
 end
