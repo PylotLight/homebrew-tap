@@ -14,8 +14,10 @@ cask "dropfish" do
 
   app "Dropfish.app", target: "~/Applications/Dropfish.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", File.expand_path("~/Applications/Dropfish.app")]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-cr", ::File.expand_path("~/Applications/Dropfish.app")],
+        writable_paths: ["~/Applications/Dropfish.app"]
   end
 
   caveats <<~EOS
