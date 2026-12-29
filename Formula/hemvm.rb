@@ -2,7 +2,7 @@
 #
 # The whole hemvm repo tarball is the source unit: cli/ consumes boot/
 # (hemlin.boot) as a path dependency, so a cli-only tarball cannot
-# build. Blood 0.0.25 (the workspace pin) is a build-time
+# build. Blood 0.0.26 (the workspace pin) is a build-time
 # requirement; the install fails loudly with instructions when it is
 # absent. The installed-prefix launcher lives in libexec and the CLI
 # finds it via HEMVM_VM_LAUNCHER when set.
@@ -15,20 +15,18 @@ require "tmpdir"
 class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
-  url "https://github.com/PylotLight/hemvm/releases/download/v0.3.5/v0.3.5.tar.gz"
-  sha256 "08d65e8a7d2b989904360be61b5309b83b084d1744a3d7e2848368176b14fad6"
+  url "https://github.com/PylotLight/hemvm/releases/download/v0.4.0/v0.4.0.tar.gz"
+  sha256 "8debe6c16ff30c0686d809031ae7e3a7e48b1e09e48f34eacfcb6033a6a09fe7"
   license "MIT"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
-  # against — Hemlin OS v0.3.0 (repo PylotLight/hemlin, formerly
-# hemlin-os; the post-purge live-environment
-  # artifact: the builder's liveproof 3/3, the five-boot
-  # tests/live-media.py replay and the NAS validation table in the
-  # umbrella's docs/status.md).
-  OS_PIN_VERSION = "0.3.0".freeze
+  # against — Hemlin OS v0.4.0 (repo PylotLight/hemlin: signed ARM64
+  # bootstrap + x86_64 minimal-base, Thorn runtime/reference seeds
+  # signed with the release key whose public half is release.der).
+  OS_PIN_VERSION = "0.4.0".freeze
 
   # No brew dependency for the compiler: the Xcode CLT provides clang
-  # (a brew "clang" formula does not exist); Blood 0.0.25 is the loud
+  # (a brew "clang" formula does not exist); Blood 0.0.26 is the loud
   # build prerequisite the install enforces below.
 
   def install
@@ -36,14 +34,14 @@ class Hemvm < Formula
     # the prefix link before giving up with the loud prerequisite.
     blood = which("blood") ||
             (File.executable?(pb = "#{HOMEBREW_PREFIX}/bin/blood") ? pb : nil)
-    odie "hemvm builds with Blood 0.0.25: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.25` first" \
+    odie "hemvm builds with Blood 0.0.26: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.26` first" \
       unless blood
     # The CLI links the vendored Thorn SDK: workspace.blood consumes
     # thorn/sdk/{src,pkg,psychoscript} as workspace members, and the
     # SDK is generated per build host (gitignored — the tarball never
-    # carries it). scripts/build-cli.sh stages it (thorn-sdk.sh, which
-    # rebuilds only when the vendored sources are newer than its stamp)
-    # and then runs build-app over the whole workspace — the tool that
+    # carries it). `blood run tools -- build cli` stages it (rebuilds
+    # only when the vendored sources are newer than its stamp) and
+    # then runs build-app over the whole workspace — the tool that
     # links the native objects in; plain `blood build` compiles the
     # same objects but omits them (the gate's first 0.3.0 attempt died
     # at _thorn_unpack_runtime). The SDK's build scripts call `brew`
@@ -69,7 +67,7 @@ class Hemvm < Formula
     had = ENV.key?("BLOOD_CACHE_DIR")
     old = ENV["BLOOD_CACHE_DIR"]
     ENV["BLOOD_CACHE_DIR"] = cache
-    system "bash", "scripts/build-cli.sh"
+    system "blood", "run", "tools", "--", "build", "cli"
     had ? ENV["BLOOD_CACHE_DIR"] = old : ENV.delete("BLOOD_CACHE_DIR")
     had_blood ? ENV["BLOOD"] = old_blood : ENV.delete("BLOOD")
     ENV["PATH"] = old_path
@@ -104,5 +102,6 @@ class Hemvm < Formula
     assert_match "cluster up", shell_output("#{bin}/hemvm --help")
     assert_match "cluster status", shell_output("#{bin}/hemvm --help")
     assert_match "cluster connect", shell_output("#{bin}/hemvm --help")
+    assert_match "interactive", shell_output("#{bin}/hemvm --help")
   end
 end
