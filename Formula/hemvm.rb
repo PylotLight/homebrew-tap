@@ -1,9 +1,9 @@
 class Hemvm < Formula
   desc "Manage Linux VMs, Docker and k3s on Apple silicon"
   homepage "https://github.com/PylotLight/hemvm"
-  url "https://github.com/PylotLight/hemvm/releases/download/v0.4.1/hemvm-0.4.1-macos-arm64.tar.gz"
-  version "0.4.1"
-  sha256 "5e3ff4420ce373705657c304adb1cfb81946057b8ebb47d367007b44ed879ab5"
+  url "https://github.com/PylotLight/hemvm/releases/download/v0.4.2/hemvm-0.4.2-macos-arm64.tar.gz"
+  version "0.4.2"
+  sha256 "1b229579e6994ae0e45dcee680cb5e0632de2fe48d3404d9dd6483a664e8f1a9"
   license "MIT"
 
   depends_on arch: :arm64
