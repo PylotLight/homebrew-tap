@@ -1,9 +1,9 @@
 class Hemvm < Formula
   desc "Manage Linux VMs, Docker and k3s on Apple silicon"
   homepage "https://github.com/PylotLight/hemvm"
-  url "https://github.com/PylotLight/hemvm/releases/download/v0.4.2/hemvm-0.4.2-macos-arm64.tar.gz"
-  version "0.4.2"
-  sha256 "1b229579e6994ae0e45dcee680cb5e0632de2fe48d3404d9dd6483a664e8f1a9"
+  url "https://github.com/PylotLight/hemvm/releases/download/v0.5.0/hemvm-0.5.0-macos-arm64.tar.gz"
+  version "0.5.0"
+  sha256 "277a609dae2e6ffdf8d3737961521946dedc82af7081d7e3ec52902e8b9e34e8"
   license "MIT"
 
   depends_on arch: :arm64
@@ -21,9 +21,10 @@ class Hemvm < Formula
 
   def caveats
     <<~EOS
-      For managed Docker guests, install Lima and the Docker CLI with
-        brew install lima docker
-      For Kubernetes, also install kubectl and run hemvm start -k.
+      For managed Hemlin OS guests (Docker + k3s, no Lima or Fedora required), install:
+        brew install docker kubectl e2fsprogs openssl@3
+      Run `hemvm start -k` or `hemvm i`.
+      Set HEMVM_PRESET=reference before first start to include the Hemlin NAS portal.
       Uninstalling HemVM leaves guest disks and contexts in place.
     EOS
   end
