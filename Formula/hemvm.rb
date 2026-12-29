@@ -16,8 +16,13 @@ class Hemvm < Formula
   desc "HemVM — macOS VM manager running Hemlin OS (CLI: hemvm)"
   homepage "https://github.com/PylotLight/hemvm"
   url "https://github.com/PylotLight/hemvm/releases/download/v0.4.0/v0.4.0.tar.gz"
-  sha256 "8debe6c16ff30c0686d809031ae7e3a7e48b1e09e48f34eacfcb6033a6a09fe7"
+  sha256 "06fa5edea5f359b8f70e98a396a4efec560199994b806c73ab4ed6e055588ee9"
   license "MIT"
+
+  depends_on "cmake" => :build
+  depends_on "openssl@3"
+  depends_on "xz"
+  depends_on "zstd"
 
   # The OS pin: the Hemlin OS release this HemVM release is qualified
   # against — Hemlin OS v0.4.0 (repo PylotLight/hemlin: signed ARM64
@@ -36,37 +41,17 @@ class Hemvm < Formula
             (File.executable?(pb = "#{HOMEBREW_PREFIX}/bin/blood") ? pb : nil)
     odie "hemvm builds with Blood 0.0.26: run `brew install anomalyco/tap/blood && blood toolchain install 0.0.26` first" \
       unless blood
-    # The CLI links the vendored Thorn SDK: workspace.blood consumes
-    # thorn/sdk/{src,pkg,psychoscript} as workspace members, and the
-    # SDK is generated per build host (gitignored — the tarball never
-    # carries it). `blood run tools -- build cli` stages it (rebuilds
-    # only when the vendored sources are newer than its stamp) and
-    # then runs build-app over the whole workspace — the tool that
-    # links the native objects in; plain `blood build` compiles the
-    # same objects but omits them (the gate's first 0.3.0 attempt died
-    # at _thorn_unpack_runtime). The SDK's build scripts call `brew`
-    # and `cmake` for their prefix lookups and native build, and the
-    # sandboxed build PATH carries neither — the PATH below hands over
-    # both directories the build needs, wherever this install runs.
+    # Match CI. The standalone bootstrap generates the Thorn workspace
+    # members before Blood can load tools from the release archive.
     had_blood = ENV.key?("BLOOD")
     old_blood = ENV["BLOOD"]
     old_path = ENV["PATH"]
-    ENV["BLOOD"] = blood
-    blood_dir = begin
-      File.dirname(File.realpath(blood))
-    rescue StandardError
-      "#{HOMEBREW_PREFIX}/bin"
-    end
-    # The SDK's native build needs brew and cmake — both live in the
-    # prefix's bin (the sandboxed PATH carries neither), while blood
-    # itself may resolve outside it; hand both directories over.
-    ENV["PATH"] = ["#{blood_dir}", "#{HOMEBREW_PREFIX}/bin", ENV["PATH"]].join(":")
-    # blood refuses its object cache inside the source checkout, and
-    # brew's sandboxed HOME points at it — keep the cache outside.
-    cache = Dir.mktmpdir("hemvm-blood-cache")
+    ENV["BLOOD"] = blood.to_s
+    ENV["PATH"] = [File.dirname(File.realpath(blood)), "#{HOMEBREW_PREFIX}/bin", old_path].join(":")
     had = ENV.key?("BLOOD_CACHE_DIR")
     old = ENV["BLOOD_CACHE_DIR"]
-    ENV["BLOOD_CACHE_DIR"] = cache
+    ENV["BLOOD_CACHE_DIR"] = Dir.mktmpdir("hemvm-blood-cache")
+    system "blood", "run", "bootstrap.blood"
     system "blood", "run", "tools", "--", "build", "cli"
     had ? ENV["BLOOD_CACHE_DIR"] = old : ENV.delete("BLOOD_CACHE_DIR")
     had_blood ? ENV["BLOOD"] = old_blood : ENV.delete("BLOOD")
