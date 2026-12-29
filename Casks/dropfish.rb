@@ -2,8 +2,8 @@
 cask "dropfish" do
   depends_on arch: :arm64
 
-  version "0.1.6"
-  sha256 "9c60efc0b8ca4af8944f194c0ef1da39be87840d19670104738372df4ceb544a"
+  version "0.1.7"
+  sha256 "ea5b9de1c73610baa95f188550b3b8d2516b3edcecb947e93a1b61eec5b05028"
 
   url "https://github.com/PylotLight/Dropfish/releases/download/v#{version}/Dropfish-#{version}-mac-arm64.zip"
   name "Dropfish"
