@@ -1,9 +1,9 @@
 class Hemvm < Formula
   desc "Manage Linux VMs, Docker and k3s on Apple silicon"
   homepage "https://github.com/PylotLight/hemvm"
-  url "https://github.com/PylotLight/hemvm/releases/download/v0.5.6/hemvm-0.5.6-macos-arm64.tar.gz"
-  version "0.5.6"
-  sha256 "3fd10cca3992d2c401fa1ca9e79fcb3334269a43e36039b44df61ee89060c851"
+  url "https://github.com/PylotLight/hemvm/releases/download/v0.6.0/hemvm-0.6.0-macos-arm64.tar.gz"
+  version "0.6.0"
+  sha256 "89825cc7847c29f7e24bc4fea57309b6873fe5b6f59abebba7139f04585ed4a6"
   license "MIT"
 
   depends_on arch: :arm64
@@ -23,7 +23,9 @@ class Hemvm < Formula
     <<~EOS
       For managed Hemlin OS guests (Docker + k3s, no Lima or Fedora required), install:
         brew install docker kubectl e2fsprogs openssl@3
-      Run `hemvm start -k` or `hemvm i`.
+      Run `hemvm i` for guided setup or `hemvm start -k` to connect kubectl.
+      New disks default to 50 GiB in 0.6.0. Choose capacity at creation, for example
+        hemvm -p dev start --disk 100 -k
       Set HEMVM_PRESET=reference before first start to include the Hemlin NAS portal.
       Uninstalling HemVM leaves guest disks and contexts in place.
     EOS
@@ -32,6 +34,10 @@ class Hemvm < Formula
   test do
     assert_equal "hemvm #{version}", shell_output("#{bin}/hemvm --version").strip
     assert_match "cluster status", shell_output("#{bin}/hemvm interactive --help")
+    start_help = shell_output("#{bin}/hemvm start --help")
+    assert_match "--disk GIB", start_help
+    assert_match "--preset MODE", start_help
+    assert_match "--no-activate", start_help
     assert_predicate bin/"hemvm-vm", :executable?
     assert_match "install", shell_output("#{bin}/hemvm pkg --help")
   end
